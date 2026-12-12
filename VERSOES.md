@@ -26,6 +26,14 @@ Como baixar uma versão no celular: abrir o repositório no GitHub → pasta `ve
 
 ## Versões
 
+### v0.7 — 2026-12-12 — Muse (visual) + Claude (integração)
+- Carros novos da Muse (`visual/carros3d.js`): carroceria arredondada com muito mais detalhe, rodas de verdade, faróis, retrovisores, escapamento. Rivais agora usam modelos diferentes (Aurora, Soberano, Trovão, Kobra, Vetor, Agulha, Atlas), tráfego tem sedã, hatch, van e caminhão baú, e a viatura é nova.
+- 4 carros novos para comprar (marcas inventadas): Agulha R (Nimbus, $15.000, 300 REP), Trovão 440 (Vandal Motors, $25.000, 900 REP), Atlas V8 (Terranova, SUV 4x4, $27.000, 1.100 REP), Soberano GT (Aveline, $34.000, 1.400 REP). Cada um com peso e tração próprios na física.
+- Cenário novo da Muse (`visual/cenario3d.js`) nas 3 pistas: mar com ondas e espuma na Costa, prédios, letreiros e semáforos na Cidade, montanhas e névoa na Serra; noite bem escura com estrelas e lua.
+- Garagem nova da Muse (`visual/garagem-ui.js`) com o carrinho da v0.6 por dentro: abas, prévia 3D girando, carrinho grudado no topo no celular. Peças novas: Rodas (Estrela $900, Trilha $1.000, Turbina $1.100, Clássica $1.300) e Vidros (Fumê $500, Espelhado $900).
+- Claude: ligou tudo no jogo, desliga as luzes/céu antigos quando o cenário novo está ativo, juntou as peças paradas de cada carro (de ~650 para ~240 desenhos por quadro, pra rodar liso no celular). Se algo do visual novo falhar, o jogo volta sozinho pro visual antigo; `?visual=antigo` no endereço força o antigo.
+- Save igual (`asfalto-neon-save-v1`); saves antigos ganham rodas e vidros padrão. Cópia em `versoes/asfalto-neon-v0.7.html`.
+
 ### v0.6 — 2026-12-12 — Claude (física, rivais, carrinho)
 - **Física com peso** (`jogo/fisica.js`): massa, inércia de giro, pneus com limite, transferência de peso (a frente afunda na freada, a carroceria rola na curva), tração dianteira/traseira/4x4 por carro, drift no freio de mão segurando o gás. Batida empurra e gira o carro.
 - **Rivais novos** (`ia/rivais.js`): usam a mesma física e dirigem apertando pedais e volante. Seguem o traçado, freiam pra curva, ultrapassam pelo lado livre, abrem espaço pra quem está do lado, sentem a batida, contra-esterçam, dão ré se ficam de cara no muro e fazem o retorno se ficam de costas. O pelotão chega junto (5 a 10 s entre o 1º e o 8º).

@@ -15,7 +15,8 @@ print('ok:', saida.relative_to(raiz))
 import re
 jogo = raiz / 'index.html'
 html = jogo.read_text(encoding='utf-8')
-for caminho in ('musica/musica.js', 'jogo/fisica.js', 'jogo/loja.js', 'ia/rivais.js', 'ia/policia.js'):
+for caminho in ('musica/musica.js', 'jogo/fisica.js', 'jogo/loja.js', 'ia/rivais.js', 'ia/policia.js',
+                'visual/carros3d.js', 'visual/cenario3d.js', 'visual/garagem-ui.js'):
     codigo = (raiz / caminho).read_text(encoding='utf-8').replace('</script', '<\\/script')
     padrao = re.compile(r'(/\*<MODULO ' + re.escape(caminho) + r'>\*/)(.*?)(/\*</MODULO>\*/)', re.S)
     if not padrao.search(html):
