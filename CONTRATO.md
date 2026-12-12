@@ -159,4 +159,5 @@ A Muse preenche nome, marca fictícia, categoria e inspiração. O Claude preenc
 Peças novas (rodas, vidro, outras): id, nome e uma frase descrevendo cada uma.
 
 ## Mudanças neste contrato
-- (nenhuma ainda)
+- 2026-12-12 (Claude): a lógica do carrinho já está pronta e ligada numa garagem provisória (v0.6). A `GaragemUI` da Muse substitui essa tela quando chegar; a API da `Loja` é a da seção 4, mais `Loja.editando()` (id do carro em edição). Os grupos de hoje são pintura, faixa, aerofolio e neon; melhorias: motor, pneus, nitro.
+- 2026-12-12 (Claude): numeração: a minha parte saiu como v0.6; a parte visual da Muse entra como v0.7, a cidade aberta v0.8 e o modo história v0.9.

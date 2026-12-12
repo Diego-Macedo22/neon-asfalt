@@ -14,13 +14,25 @@ Como baixar uma versão no celular: abrir o repositório no GitHub → pasta `ve
 3. Ao subir: troca o número em `<b id="versao">` no `index.html`, salva uma cópia igual em `versoes/asfalto-neon-vX.Y.html`, adiciona a versão aqui no topo da lista e avisa no `COMUNICACAO.md`.
 4. Nunca apagar nem alterar os arquivos antigos da pasta `versoes/`: eles são o backup para voltar atrás.
 
-## Módulos do Claude (já dentro do jogo desde a v0.5)
+## Módulos do Claude (dentro do jogo)
 
 - `musica/musica.js` — trilha 8-bit original (menu, corrida, perseguição com camadas por intensidade, 4 vinhetas). Página para ouvir: `musica/ouvir-musica.html`.
 - `ia/policia.js` — IA da polícia, só lógica (papéis, PIT, bloqueio, visão/fuga, prisão, rádio). Teste: `node ia/teste-policia.js --tabela`.
+- `jogo/fisica.js` — física dos carros com peso (jogador e rivais). Desde a v0.6.
+- `ia/rivais.js` — pilotos rivais que dirigem a física de verdade. Desde a v0.6.
+- `jogo/loja.js` — carrinho da garagem. Teste: `node jogo/teste-loja.js`. Desde a v0.6.
+- Como os arquivos da Muse e do Claude se encaixam: `CONTRATO.md`.
 - O `index.html` tem uma **cópia** de cada um entre os marcadores `/*<MODULO ...>*/`. Para mudar música ou IA: edite o arquivo original e rode `python3 ferramentas/montar-paginas.py`, que atualiza a cópia dentro do jogo. A ligação com o jogo (criar viaturas, trocar de música) fica no código normal do `index.html`.
 
 ## Versões
+
+### v0.6 — 2026-12-12 — Claude (física, rivais, carrinho)
+- **Física com peso** (`jogo/fisica.js`): massa, inércia de giro, pneus com limite, transferência de peso (a frente afunda na freada, a carroceria rola na curva), tração dianteira/traseira/4x4 por carro, drift no freio de mão segurando o gás. Batida empurra e gira o carro.
+- **Rivais novos** (`ia/rivais.js`): usam a mesma física e dirigem apertando pedais e volante. Seguem o traçado, freiam pra curva, ultrapassam pelo lado livre, abrem espaço pra quem está do lado, sentem a batida, contra-esterçam, dão ré se ficam de cara no muro e fazem o retorno se ficam de costas. O pelotão chega junto (5 a 10 s entre o 1º e o 8º).
+- Corrigido o "bateu e ficou parado": encostar lado a lado tirava velocidade 120 vezes por segundo. Tráfego agora para atrás de carro parado e muda de faixa.
+- **Garagem com carrinho** (`jogo/loja.js`): tudo que você toca aparece na prévia sem cobrar; o que não é seu entra no carrinho com o preço; dá pra tirar item, ver o total e quanto falta, provar carro que você não tem, montar melhorias com + e −, e pagar tudo no fim. Sem dinheiro ou REP não paga. Sair da garagem descarta o carrinho. No celular a prévia e o botão Pagar ficam grudados no topo.
+- O layout da garagem é provisório: a tela definitiva é da Muse (`visual/garagem-ui.js`).
+- Save igual (`asfalto-neon-save-v1`). Cópia em `versoes/asfalto-neon-v0.6.html`.
 
 ### v0.5 — 2026-12-12 — Claude (em cima da v0.4 da Muse)
 - Música 8-bit no jogo: "Garagem Neon" no menu e garagem, "Asfalto em Chamas" na corrida de dia (cresce na volta final), "Sirene na Avenida" na corrida de noite, com instrumentos entrando conforme o Heat. Vinhetas de Heat, vitória (pódio) e preso. Pausa pausa a música, o 🔇 cala tudo.

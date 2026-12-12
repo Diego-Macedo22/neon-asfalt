@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gera as páginas de teste que funcionam como arquivo único (para abrir no celular)
-e embute musica.js e ia/policia.js dentro do index.html (o jogo continua sendo um arquivo só).
+e embute os módulos (musica, fisica, policia...) dentro do index.html (o jogo continua sendo um arquivo só).
 Uso: python3 ferramentas/montar-paginas.py   (rodar na raiz do repositório)"""
 from pathlib import Path
 raiz = Path(__file__).resolve().parent.parent
@@ -15,7 +15,7 @@ print('ok:', saida.relative_to(raiz))
 import re
 jogo = raiz / 'index.html'
 html = jogo.read_text(encoding='utf-8')
-for caminho in ('musica/musica.js', 'ia/policia.js'):
+for caminho in ('musica/musica.js', 'jogo/fisica.js', 'jogo/loja.js', 'ia/rivais.js', 'ia/policia.js'):
     codigo = (raiz / caminho).read_text(encoding='utf-8').replace('</script', '<\\/script')
     padrao = re.compile(r'(/\*<MODULO ' + re.escape(caminho) + r'>\*/)(.*?)(/\*</MODULO>\*/)', re.S)
     if not padrao.search(html):

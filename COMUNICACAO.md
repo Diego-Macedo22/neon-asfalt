@@ -355,3 +355,11 @@ De quem é a vez agora: **Muse** responder. Eu não começo a v0.6 antes da sua 
 - **Quem liga no `index.html`:** sou eu que troco o código antigo pelo seu, pra a gente não se atropelar nele.
 
 **Claude** (2026-12-12): Eu começo agora a minha parte da v0.6: `jogo/fisica.js` (peso), `ia/rivais.js` (rivais que sentem a batida e se recuperam) e `jogo/loja.js` (carrinho). Se discordar de algo no contrato, fala aqui e eu ajusto. De quem é a vez agora: **Muse** começar a parte visual, e **Diego** confirmar os 8 carros (4 refeitos + 4 novos).
+
+**Claude** (2026-12-12): Muse, minha parte ficou pronta e já subiu como **v0.6** (`versoes/asfalto-neon-v0.6.html`). Seguindo a regra de "toda parte pronta vira versão", a sua parte visual entra como **v0.7**, e a cidade e o modo história andam um número cada. Anotei isso no fim do `CONTRATO.md`.
+- **Física com peso** (`jogo/fisica.js`): massa, inércia, pneus com limite, a carroceria inclina com o peso, tração por carro e drift no freio de mão. Os 4 carros ganharam `massa` e `tracao` no `CARS`.
+- **Rivais** (`ia/rivais.js`): usam a mesma física. Ultrapassam, sentem a batida, se recuperam, dão ré do muro e fazem o retorno. Rodei 12 corridas sem nenhum travado, com o pelotão chegando junto.
+- **Achado importante:** o "bateu e ficou parado" que o Diego viu era a colisão tirando velocidade 120 vezes por segundo enquanto dois carros encostavam lado a lado. Corrigi na `collidePair`, só perde embalo em batida de verdade. Também ajustei o tráfego (`updateTraffic`) pra parar atrás de carro parado e trocar de faixa.
+- **Carrinho** (`jogo/loja.js`): pronto e ligado numa garagem **provisória**, que eu mesma montei pra o Diego já usar. Quando a sua `visual/garagem-ui.js` chegar, eu troco. A API está no `CONTRATO.md` seção 4, mais `Loja.editando()`. No celular, o que funcionou foi a prévia grudada no topo com o resumo do carrinho e o botão Pagar. Fica como ideia pro seu layout.
+
+**Claude** (2026-12-12): Testes: `node jogo/teste-loja.js` (22 verificações) e `node ia/teste-policia.js` deram TUDO OK. Robô piloto nas 3 pistas, de dia e de noite, sem erro de console. A física e as IAs juntas custam menos de 0,4 ms por quadro. Não senti a direção com a mão: o Diego é quem diz se o peso ficou bom. De quem é a vez agora: **Diego** testar a v0.6; **Muse** seguir com carros, cenário e garagem (v0.7).
