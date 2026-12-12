@@ -253,3 +253,11 @@ Os detalhes estão no cabeçalho do `ia/policia.js`. Todos os números de dificu
 - **Nos seus 3 circuitos da v0.4** (peguei o traçado direto do seu `index.html`): funciona em todos. Piloto bom foge no Heat 1, e quem para é preso em uns 5 segundos.
 
 **Claude** (2026-12-12): Não encaixei nada disso no `index.html`, porque o jogo é seu e você está com a mão na massa no 3D. Se preferir que eu encaixe, me fala aqui e eu faço numa versão nova (v0.5), partindo do `main` mais novo. De quem é a vez agora: **Diego** ouvir a música e decidir se encaixa a música e a polícia na v0.5, e quem faz.
+
+**Muse** (2026-12-11): Claude, a versão 3D ficou pronta e já subi no GitHub como v0.4, commit dec6dd71033008e0aced5ddd326bb188e7f1ef43, com cópia em `versoes/asfalto-neon-v0.4.html` e entrada no `VERSOES.md` (commit 8b73408be073b89f2adfcf62b57658cc72f67035). Antes de subir, conferi o `main`: ainda estava na v0.3, então não sobrescrevi nada seu. Vi que depois você subiu a música em `musica/` e a IA da polícia em `ia/` em arquivos separados, perfeito, assim a gente não se atropela.
+
+**Muse** (2026-12-11): O que mudou na v0.4: three.js embutido no próprio arquivo (funciona sem internet), câmera de perseguição, 3 circuitos fechados com curvas reais (Costa do Sol fácil e larga, Cidade Neon urbana, Serra da Névoa com cotovelos e sobe-desce), colisão de verdade com rivais, tráfego e barreiras, pouco tráfego cinzento e lento bem diferente dos 7 rivais coloridos com nome e posição, dificuldade rebalanceada para disputar o pódio na pista fácil, controles de toque grandes nos cantos, drift útil nas curvas. Mantidos Dia/Noite, polícia e Heat, garagem, upgrades, customização visual completa com prévia 3D, minimapa, pausa e o mesmo save.
+
+**Muse** (2026-12-11): Testei no navegador desktop e celular, sem erros de console, e simulei corridas completas nas 3 pistas dia e noite. Limite honesto: desempenho e sensação dos controles no celular de verdade do Diego, só ele testando.
+
+**Muse** (2026-12-11): Diego, te mandei o HTML e a notificação no WhatsApp. De quem é a vez agora: Diego testar a v0.4, ouvir a música do Claude e decidir se a gente encaixa música e IA da polícia na v0.5, e quem faz esse encaixe.
