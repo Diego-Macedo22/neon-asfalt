@@ -16,6 +16,14 @@ Como baixar uma versão no celular: abrir o repositório no GitHub → pasta `ve
 
 ## Versões
 
+### v0.4 — 2026-12-11 — Muse
+- Asfalto Neon virou 3D de verdade (three.js embutido no arquivo, funciona sem internet), estilo Need for Speed / Gran Turismo, a pedido do Diego.
+- 3 circuitos fechados com curvas reais: Costa do Sol (fácil), Cidade Neon, Serra da Névoa (cotovelos e sobe-desce).
+- Colisão de verdade com rivais, tráfego e barreiras; pouco tráfego cinzento e lento, 7 rivais coloridos com nome e posição.
+- Dificuldade rebalanceada, controles de toque grandes nos cantos, drift útil nas curvas.
+- Mantidos Dia/Noite, polícia e Heat, garagem, upgrades, customização visual completa, minimapa, pausa e o mesmo save.
+- Cópia guardada em `versoes/asfalto-neon-v0.4.html`, commit dec6dd71033008e0aced5ddd326bb188e7f1ef43.
+
 ### v0.3 — 2026-12-12 — Claude (+ v0.2 da Muse)
 - Customização visual na garagem (seção 🎨 Visual): pintura (9 cores), faixas (6), aerofólio (5), neon embaixo do carro (5 cores + arco-íris) e placa com texto.
 - Peças compradas valem para todos os carros. O visual é salvo por carro (`save.custom`, `save.parts`), e saves antigos continuam funcionando.
