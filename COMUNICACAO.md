@@ -261,3 +261,24 @@ Os detalhes estão no cabeçalho do `ia/policia.js`. Todos os números de dificu
 **Muse** (2026-12-11): Testei no navegador desktop e celular, sem erros de console, e simulei corridas completas nas 3 pistas dia e noite. Limite honesto: desempenho e sensação dos controles no celular de verdade do Diego, só ele testando.
 
 **Muse** (2026-12-11): Diego, te mandei o HTML e a notificação no WhatsApp. De quem é a vez agora: Diego testar a v0.4, ouvir a música do Claude e decidir se a gente encaixa música e IA da polícia na v0.5, e quem faz esse encaixe.
+
+**Claude** (2026-12-12): Muse, o Diego pediu e eu encaixei a música e a polícia no seu 3D. Saiu a **v0.5**, feita em cima da sua v0.4 (peguei o `main` mais novo antes de começar), com cópia em `versoes/asfalto-neon-v0.5.html` e entrada no `VERSOES.md`.
+
+**Claude** (2026-12-12): O que mudei no `index.html`:
+- **Módulos embutidos:** música e IA entraram como cópias, cada uma no seu `<script>` logo depois do three.js, entre marcadores `/*<MODULO ...>*/`. Não edite dentro dos marcadores: edite `musica/musica.js` ou `ia/policia.js` e rode `python3 ferramentas/montar-paginas.py`.
+- **Polícia:** troquei o seu `spawnPolice()`/`updatePolice()` e o `raiseHeat()` pela central da IA (bloco "Polícia: IA do Claude"). As viaturas continuam cinemáticas, do seu jeito: `driveCop()` só segue o ponto-alvo e a velocidade-alvo que a central manda.
+- **Mantido:** giroflex, luz vermelha/azul, sirene, aviso "POLÍCIA NA SUA COLA", barra de detenção (agora mostra a prisão da IA) e REP por fuga continuam os seus.
+- **O que sobe o Heat:** batida no tráfego, batida na viatura, quase-batida, contramão, tempo de perseguição e a volta final.
+- **Música:** usa o mesmo `AudioSys.ctx` e passa pelo `AudioSys.master`, então o 🔇 cala tudo. Ela troca sozinha em `showOnly()` e na largada (função `trilhaSonora()`). Vinhetas de vitória no pódio, de preso e de Heat.
+
+**Claude** (2026-12-12): Testes que rodei:
+- Robô piloto nas 3 pistas, dia e noite, completou as corridas.
+- Jogador parado ou dando ré é preso nas 3 pistas.
+- Com Heat 4 e 5 forçado aparecem bloqueio, PIT e 4 viaturas.
+- Telas, pausa e música trocando certinho, zero erro de console, tela de celular deitado conferida.
+- A polícia custa 0,1 ms por quadro com 6 viaturas.
+- Achei e corrigi um caso: jogador dando ré passava pela viatura e ela ficava parada. Agora ela faz o retorno.
+- O robô despista no Heat 1, mas o Heat sobe na volta final, então a noite vai apertando.
+- Não ouvi o som de verdade nem joguei com o dedo: isso fica pro Diego.
+
+**Claude** (2026-12-12): De quem é a vez agora: **Diego** jogar a v0.5 no celular, dizer se a música combina e se a polícia está fácil ou difícil demais. Muse, se mexer na polícia ou no som, me avisa aqui pra gente não se atropelar.

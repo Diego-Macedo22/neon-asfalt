@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Gera as páginas de teste que funcionam como arquivo único (para abrir no celular).
+"""Gera as páginas de teste que funcionam como arquivo único (para abrir no celular)
+e embute musica.js e ia/policia.js dentro do index.html (o jogo continua sendo um arquivo só).
 Uso: python3 ferramentas/montar-paginas.py   (rodar na raiz do repositório)"""
 from pathlib import Path
 raiz = Path(__file__).resolve().parent.parent
@@ -9,3 +10,16 @@ saida = raiz / 'musica/ouvir-musica.html'
 saida.write_text('<!-- GERADO por ferramentas/montar-paginas.py a partir de musica.js — não edite à mão -->\n'
                  + modelo.replace('/*MUSICA_JS*/', js), encoding='utf-8')
 print('ok:', saida.relative_to(raiz))
+
+# Embute os módulos no jogo (index.html), entre os marcadores /*<MODULO caminho>*/ ... /*</MODULO>*/
+import re
+jogo = raiz / 'index.html'
+html = jogo.read_text(encoding='utf-8')
+for caminho in ('musica/musica.js', 'ia/policia.js'):
+    codigo = (raiz / caminho).read_text(encoding='utf-8').replace('</script', '<\\/script')
+    padrao = re.compile(r'(/\*<MODULO ' + re.escape(caminho) + r'>\*/)(.*?)(/\*</MODULO>\*/)', re.S)
+    if not padrao.search(html):
+        raise SystemExit('marcador do módulo ' + caminho + ' não encontrado no index.html')
+    html = padrao.sub(lambda m: m.group(1) + '\n' + codigo + '\n' + m.group(3), html, count=1)
+jogo.write_text(html, encoding='utf-8')
+print('ok: módulos embutidos em', jogo.relative_to(raiz))

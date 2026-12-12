@@ -34,6 +34,8 @@
                       cada evento traz `radio`: frase em pt-BR para o HUD (opcional usar).
    r.hud           -> {heat 1..5, heatFrac, modo, prisao 0..1, fuga 0..1, viaturas, vendo}
 
+   Extras: central.forcarPerseguicao() e central.subirHeat(pontos) devolvem a lista de eventos gerados.
+
    Tipos de infração aceitos: batida_trafego, batida_policia, quase (quase-batida),
    destruiu_viatura, contramao, velocidade (por segundo acima do limite que o jogo definir).
    ============================================================ */
@@ -272,6 +274,12 @@ function criarCentral(opc) {
       velAlvo = ahead > 8 ? jog.v * .9 : jog.v + clamp(.9 * (16 - ahead), -14, 26);
     }
 
+    // jogador ficou para trás da viatura e quase parado (deu ré, rodou, voltou pela contramão):
+    // a viatura faz o retorno e vai direto nele, devagar
+    if (v.vista && ds < -3 && jog.v < 8 && v.papel !== 'frente') {
+      direto = true; velAlvo = clamp(d * .7, 4, 14);
+    }
+
     // manobra PIT: emparelhou na traseira do jogador -> vira para dentro dele
     if (v.estado === 'pit') { alvoS = jog.s + 2; alvoLat = jog.lat; velAlvo = jog.v + 2; direto = true; }
 
@@ -294,6 +302,8 @@ function criarCentral(opc) {
 
     velAlvo = clamp(velAlvo, 0, vMax);
     velAlvo = Math.min(velAlvo, limiteCurva(v.s, Math.max(v.v, 0)));
+    // perto do jogador, nunca chegar a mais de ~2,5x a distância por segundo (não passa direto por ele)
+    if (direto && v.vista && d < 25) velAlvo = Math.min(velAlvo, Math.max(jog.vAbs + 3, d * .9));
 
     // ponto de mira: um pouco à frente na trilha (contorna as curvas em vez de cortar)
     const olhar = clamp(Math.max(v.v, 0) * .55, 7, 32);
@@ -523,6 +533,7 @@ function criarCentral(opc) {
     atualizar,
     reiniciar,
     forcarPerseguicao() { const out = {eventos: [], pedidos: []}; iniciarPerseguicao(out); return out.eventos; },
+    subirHeat(pontos) { const out = {eventos: [], pedidos: []}; if (st.modo !== 'preso') subirHeat(out, +pontos || 0); return out.eventos; },
     estado() { return {heat: st.heat, modo: st.modo, prisao: st.prisao, fuga: st.fuga,
       viaturas: [...st.viaturas.values()].map(v => ({id: v.id, papel: v.papel, estado: v.estado, vista: !!v.vista, bloqueio: !!v.bloqueio}))}; },
     config: cfg,
