@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asfalto Neon — Ouvir a música</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0b0e2a;color:#fff;font-family:system-ui,sans-serif;display:flex;justify-content:center}
+  main{width:min(520px,100%);padding:20px 16px 40px}
+  h1{font-size:24px;margin:6px 0 2px}
+  p{opacity:.8;margin:4px 0 14px;font-size:15px}
+  button{display:block;width:100%;min-height:52px;margin:8px 0;border:0;border-radius:12px;font-size:18px;font-weight:700;color:#fff;background:#2a2f6b;cursor:pointer}
+  button.on{background:linear-gradient(90deg,#ff8a00,#ff2e7e)}
+  .linha{display:flex;gap:8px}.linha button{font-size:15px}
+  label{display:block;margin:16px 0 4px;font-weight:700}
+  input[type=range]{width:100%}
+  #info{margin-top:14px;font-size:14px;opacity:.75}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎵 Asfalto Neon — Música</h1>
+  <p>Trilha 8-bit original, gerada pelo código (sem arquivo de áudio). Toque numa faixa para ouvir.</p>
+  <div id="faixas"></div>
+  <label for="int">Intensidade (na perseguição, segue o Heat): <span id="intv">100%</span></label>
+  <input id="int" type="range" min="0" max="100" value="100">
+  <label>Vinhetas</label>
+  <div class="linha">
+    <button data-fx="largada">Largada</button><button data-fx="heat">Heat</button>
+    <button data-fx="vitoria">Vitória</button><button data-fx="preso">Preso</button>
+  </div>
+  <label for="vol">Volume: <span id="volv">60%</span></label>
+  <input id="vol" type="range" min="0" max="100" value="60">
+  <button id="parar">⏹ Parar</button>
+  <div id="info"></div>
+</main>
+<script>
+/*MUSICA_JS*/
+</script>
+<script>
+const box=document.getElementById('faixas');
+for(const f of Musica.faixas()){
+  const b=document.createElement('button');b.textContent='▶ '+f.nome+' ('+f.id+' · '+f.bpm+' bpm)';b.dataset.id=f.id;
+  b.onclick=()=>{Musica.iniciar();Musica.tocar(f.id,{intensidade:document.getElementById('int').value/100});marcar();};
+  box.appendChild(b);
+}
+function marcar(){const e=Musica.estado();for(const b of box.children)b.classList.toggle('on',b.dataset.id===e.faixa);
+  document.getElementById('info').textContent=e.faixa?'Tocando: '+e.faixa:'Parado';}
+document.getElementById('int').oninput=e=>{document.getElementById('intv').textContent=e.target.value+'%';Musica.intensidade(e.target.value/100);};
+document.getElementById('vol').oninput=e=>{document.getElementById('volv').textContent=e.target.value+'%';Musica.volume(e.target.value/100);};
+document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{Musica.iniciar();Musica.efeito(b.dataset.fx);});
+document.getElementById('parar').onclick=()=>{Musica.parar();marcar();};
+marcar();
+</script>
+</body>
+</html>

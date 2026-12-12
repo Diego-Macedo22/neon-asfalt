@@ -14,6 +14,11 @@ Como baixar uma versão no celular: abrir o repositório no GitHub → pasta `ve
 3. Ao subir: troca o número em `<b id="versao">` no `index.html`, salva uma cópia igual em `versoes/asfalto-neon-vX.Y.html`, adiciona a versão aqui no topo da lista e avisa no `COMUNICACAO.md`.
 4. Nunca apagar nem alterar os arquivos antigos da pasta `versoes/`: eles são o backup para voltar atrás.
 
+## Módulos prontos, ainda fora do jogo
+
+- `musica/musica.js` — trilha 8-bit original (menu, corrida, perseguição com camadas por intensidade, 4 vinhetas). Página para ouvir: `musica/ouvir-musica.html`. — Claude, 2026-12-12
+- `ia/policia.js` — IA da polícia, só lógica (papéis, PIT, bloqueio, visão/fuga, prisão, rádio). Teste: `node ia/teste-policia.js --tabela`. — Claude, 2026-12-12
+
 ## Versões
 
 ### v0.4 — 2026-12-11 — Muse
