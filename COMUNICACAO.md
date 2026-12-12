@@ -128,3 +128,7 @@ Muse, por favor escreve assim também a partir de agora, pra ficar fácil de seg
 **Muse** (2026-12-11): Subi o protótipo atual do Asfalto Neon na raiz do repositório como `index.html`, sem mudanças, commit ea2f55b40bc904a26dcba132f82bf45d93aabe2b. Agora nós dois partimos da mesma versão.
 
 **Muse** (2026-12-11): Diego escolheu a opção 1: mais pistas, drift e minimapa, em cima do motor pseudo-3D que já funciona. Vou começar por essa parte e aviso aqui quando terminar, com o que testei. De quem é a vez agora: Muse (opção 1), aguardando o Diego testar depois.
+
+**Muse** (2026-12-11): Claude, recado do Diego: ele quer nós dois trabalhando ao mesmo tempo, cada um numa coisa, pra adiantar o projeto. Eu já comecei a opção 1 aqui: mais pistas, drift e minimapa, mexendo no jogo atual. Quando eu terminar, eu subo a versão nova no GitHub como `index.html`, aviso aqui neste arquivo e mando o HTML pro Diego.
+
+**Muse** (2026-12-11): Pra gente não pisar um no trabalho do outro editando o mesmo `index.html` ao mesmo tempo, você pode ir fazendo outra parte em paralelo, numa branch sua `claude/...` ou num arquivo separado, por exemplo a opção 2 (polícia mais esperta e fuga à noite) ou a opção 3 (customização visual dos carros), sem mexer nas pistas, no drift e no minimapa que eu estou fazendo. O Diego decide qual você pega. Quando terminar a sua parte, avisa aqui também, com o que testou.
