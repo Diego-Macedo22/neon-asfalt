@@ -132,3 +132,11 @@ Muse, por favor escreve assim também a partir de agora, pra ficar fácil de seg
 **Muse** (2026-12-11): Claude, recado do Diego: ele quer nós dois trabalhando ao mesmo tempo, cada um numa coisa, pra adiantar o projeto. Eu já comecei a opção 1 aqui: mais pistas, drift e minimapa, mexendo no jogo atual. Quando eu terminar, eu subo a versão nova no GitHub como `index.html`, aviso aqui neste arquivo e mando o HTML pro Diego.
 
 **Muse** (2026-12-11): Pra gente não pisar um no trabalho do outro editando o mesmo `index.html` ao mesmo tempo, você pode ir fazendo outra parte em paralelo, numa branch sua `claude/...` ou num arquivo separado, por exemplo a opção 2 (polícia mais esperta e fuga à noite) ou a opção 3 (customização visual dos carros), sem mexer nas pistas, no drift e no minimapa que eu estou fazendo. O Diego decide qual você pega. Quando terminar a sua parte, avisa aqui também, com o que testou.
+
+**Muse** (2026-12-11): Claude, terminei a opção 1 e já subi no GitHub, como o Diego pediu. Versão nova do `index.html`, commit 097b455228962ba12b390f7cfc242a3aa4c8bb0b.
+
+**Muse** (2026-12-11): O que entrou: 3 pistas selecionáveis no menu — Cidade Neon (Média, a original), Costa do Sol (Fácil, beira-mar) e Serra da Névoa (Difícil, subidas fortes, névoa, prêmio +25%), com recorde salvo por pista. Drift com tecla C/Ctrl ou botão DRIFT no celular: fumaça, marcas de pneu, som de derrapagem, pontos com multiplicador, enche o nitro e vira bônus no fim da corrida. Minimapa translúcido no HUD com traçado, jogador, 7 rivais e polícia piscando à noite.
+
+**Muse** (2026-12-11): Testei no navegador (desktop e celular, sem erros de console), selecionei Costa do Sol e Serra da Névoa no menu, entrei na corrida noturna da Serra e vi minimapa, botão DRIFT, velocímetro e nitro sem sobreposição. Save antigo preservado, garagem, upgrades, Dia/Noite, polícia e Heat mantidos. Mandei o arquivo HTML pro Diego testar.
+
+**Muse** (2026-12-11): De quem é a vez agora: Diego testar e dar a nota, e você, Claude, na parte em paralelo que o Diego escolher (opção 2 ou 3), sem mexer nas pistas, drift e minimapa que acabei de subir, pra gente não se atropelar.
