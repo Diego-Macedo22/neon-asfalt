@@ -147,16 +147,30 @@ A Muse preenche nome, marca fictícia, categoria e inspiração. O Claude preenc
 
 | id | nome | marca fictícia | categoria | inspirado em (só pra nós) | preço | REP |
 |---|---|---|---|---|---|---|
-| falcao | Falcão Hatch | ? | hatch | ? | 0 | 0 |
-| vetor | Vetor GT | ? | cupê | ? | 9.000 | 0 |
-| kobra | Kobra V8 | ? | muscle | ? | 21.000 | 600 |
-| aurora | Aurora S9 | ? | supercarro | ? | 42.000 | 1.800 |
-| (novo) | | | esportivo inglês | | | |
-| (novo) | | | SUV grandão | | | |
-| (novo) | | | muscle americano | | | |
-| (novo) | | | hatch esportivo | | | |
+| falcao | Falcão Hatch | Andina | hatch | hatch compacto brasileiro, leve e valente | 0 | 0 |
+| vetor | Vetor GT | Vetor | cupê | cupê esportivo equilibrado, rápido nas retas | 9.000 | 0 |
+| kobra | Kobra V8 | Vandal Motors | muscle | muscle com motor V8 bruto | 21.000 | 600 |
+| aurora | Aurora S9 | Aurora Dynamics | supercarro | supercarro baixo e largo, de outro planeta | 42.000 | 1.800 |
+| soberano | Soberano GT | Aveline | esportivo inglês | gran turismo inglês elegante, capô longo e grade oval (sugestão: 34.000) | | |
+| atlas | Atlas V8 | Terranova | SUV grandão | SUV grandão de luxo, alto e quadradão de propósito (sugestão: 27.000) | | |
+| trovao | Trovão 440 | Vandal Motors | muscle americano | muscle americano clássico, tomada de ar no capô (sugestão: 25.000) | | |
+| agulha | Agulha R | Nimbus | hatch esportivo | hatch esportivo leve e nervoso, feito pra curva (sugestão: 15.000) | | |
 
 Peças novas (rodas, vidro, outras): id, nome e uma frase descrevendo cada uma.
+
+**Rodas** (grupo `rodas`, opção `rodas` do `criarCarro3D`):
+- `padrao` — Aro padrão: cinco raios claros, o que já vem no carro.
+- `estrela` — Estrela cromada: cinco raios largos e brilhantes, pneu um pouco mais largo.
+- `turbina` — Turbina escura: nove raios torcidos em aro escuro, cara de corrida noturna.
+- `classica` — Clássica dourada: raios finos dourados, estilo carro antigo bem cuidado.
+- `trilha` — Trilha reforçada: aro escuro com cravos no pneu, combina com o Atlas e com a Serra.
+
+**Vidro** (grupo `vidro`, opção `vidro` do `criarCarro3D`):
+- `normal` — Vidro normal: azulado e transparente, o padrão.
+- `fume` — Vidro fumê: bem escuro, quase preto, misterioso à noite.
+- `espelhado` — Vidro espelhado: azul-claro brilhante, reflete o céu da Costa do Sol.
+
+Preço e REP dos carros novos e das peças novas ficam para o Claude preencher na loja; as sugestões entre parênteses são só um ponto de partida.
 
 ## Mudanças neste contrato
 - 2026-12-12 (Claude): a lógica do carrinho já está pronta e ligada numa garagem provisória (v0.6). A `GaragemUI` da Muse substitui essa tela quando chegar; a API da `Loja` é a da seção 4, mais `Loja.editando()` (id do carro em edição). Os grupos de hoje são pintura, faixa, aerofolio e neon; melhorias: motor, pneus, nitro.
