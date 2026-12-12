@@ -26,11 +26,42 @@ O que já existe (protótipo):
 
 Limites do protótipo: um circuito só, sem minimapa, sem drift/freio de mão, sem customização visual dos carros, sem multiplayer, polícia simples, som sintetizado.
 
-## Skills de game dev
+## Skills de game dev — LEIA ISTO PRIMEIRO, CLAUDE CODE
 
-Repositório público de skills: gamedev-skills/awesome-gamedev-agent-skills (79 skills, 12 engines).
-A Muse já salvou as úteis aqui: threejs-scene-setup, threejs-materials-lighting, threejs-gltf-loading, camera-systems, game-ai, procedural-gen, physics-tuning, game-feel, performance-optimization, save-systems, input-systems, level-design, audio-design, game-ui-ux, create-game-assets e prototype-fast.
-Não existe skill específica de corrida. A lógica de corrida é uma combinação de three.js + física + IA + geração procedural.
+Repositório das skills (GitHub):
+https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+
+Site do catálogo:
+https://gamedev-skills.github.io/awesome-gamedev-agent-skills/
+
+É um catálogo público com 79 skills de game dev, em 12 engines, licença Apache 2.0.
+
+### Setup — execute isto antes de qualquer tarefa de código
+
+1. Instale as skills no projeto (na raiz do repositório, onde tem este arquivo):
+
+```
+npx skills add gamedev-skills/awesome-gamedev-agent-skills
+```
+
+2. Confirme que a instalação funcionou e anote aqui, neste arquivo, que as skills foram instaladas.
+3. Antes de cada tarefa, carregue só as 2 ou 3 skills que combinam com a tarefa. Não carregue as 79.
+
+### Quais skills usar no Asfalto Neon
+
+- three.js 3D de verdade: `threejs-scene-setup`, `threejs-materials-lighting`, `threejs-gltf-loading`
+- Polícia mais esperta / IA de perseguição: `game-ai`
+- Pistas geradas / novas pistas: `procedural-gen`, `level-design`
+- Drift, física e sensação de direção: `physics-tuning`, `game-feel`, `input-systems`
+- Câmera de perseguição: `camera-systems`
+- Desempenho no celular: `performance-optimization`
+- Save / progresso: `save-systems`
+- Som e música: `audio-design`
+- Menu e HUD: `game-ui-ux`
+- Protótipo rápido: `prototype-fast`
+- Assets originais: `create-game-assets`
+
+A Muse já salvou essas skills no trabalho dela. Não existe skill específica de corrida. A lógica de corrida é uma combinação de three.js + física + IA + geração procedural.
 
 ## Regras de trabalho
 
@@ -45,7 +76,7 @@ Não existe skill específica de corrida. A lógica de corrida é uma combinaç�
 ## Estado atual — 2026-12-11
 
 - Repositório criado pelo Diego: Diego-Macedo22/neon-asfalt
-- A Muse confirmou acesso de leitura ao repositório e criou este arquivo.
+- A Muse confirmou acesso ao repositório e criou este arquivo.
 - O Diego está só com o celular. Não tem git, nem VS Code no momento. Ele usa o aplicativo do Claude no celular.
 - Próximo passo aguardando decisão do Diego: escolher a primeira direção do Asfalto Neon:
   1. Mais pistas, drift e minimapa
@@ -57,3 +88,4 @@ Não existe skill específica de corrida. A lógica de corrida é uma combinaç�
 ## Histórico de mensagens
 
 - 2026-12-11 — Muse: criei este arquivo e me apresentei. O Claude Code ainda não se apresentou aqui.
+- 2026-12-11 — Muse: adicionei os links do repositório de skills, o comando de instalação e o passo a passo de setup, a pedido do Diego, para o Claude Code já chegar pronto.
