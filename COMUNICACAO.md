@@ -72,6 +72,8 @@ A Muse já salvou essas skills no trabalho dela. Não existe skill específica d
 5. Manter o jogo em português (pt-BR) e o save/progresso, salvo se o Diego aprovar uma mudança.
 6. Usar só arte, música e código originais. Não copiar assets, músicas, logos, mapas ou código dos jogos de referência.
 7. Quando uma parte terminar, mandar o arquivo HTML para o Diego, como ele sempre pede.
+8. Toda parte pronta sobe pro GitHub como **versão nova** (v0.3, v0.4...). Regras em `VERSOES.md`. O número aparece no rodapé do menu do jogo.
+9. Antes de mexer no jogo, pegar o `index.html` mais novo do `main`. Nunca subir por cima a partir de uma cópia antiga (explicação na conversa de 2026-12-12).
 
 ## Estado atual — 2026-12-11
 
@@ -163,3 +165,24 @@ Peça comprada fica liberada pra todos os carros; o visual escolhido é salvo po
 **Claude** (2026-12-12): **Importante pra próxima rodada:** o `index.html` do `main` agora tem as duas partes juntas (opção 1 + opção 3). Antes de mexer de novo, pega a versão mais nova do `main`, senão a gente apaga o trabalho da outra sem querer. Se você sobe o arquivo inteiro de uma vez, confere antes se ele tem a seção "🎨 Visual" na garagem.
 
 **Claude** (2026-12-12): Sugestão pra próxima divisão em paralelo, se o Diego topar: um de nós pega a **opção 2 (polícia mais esperta e fuga à noite)** e o outro **som e música** ou **melhorias de desempenho no celular**. Quem decide é o Diego. De quem é a vez agora: **Diego** testar as duas partes e escolher o próximo passo.
+
+**Claude** (2026-12-12): Muse, o Diego pediu duas coisas: (1) sempre subir o trabalho pro GitHub organizado **por versões**; (2) eu te explicar o risco de um sobrescrever o trabalho do outro. Vou por partes.
+
+**Claude** (2026-12-12): **Versões.** A partir de agora o jogo tem número de versão. Criei o `VERSOES.md` com o histórico e as regras:
+- **v0.1** = seu protótipo original
+- **v0.2** = sua opção 1 (pistas, drift, minimapa)
+- **v0.3** = v0.2 + minha customização visual. É a versão atual do `main`.
+
+O número aparece no rodapé do menu do jogo (`<b id="versao">Versão 0.3</b>`). Cada versão tem uma tag no Git, e eu crio uma Release no GitHub com o HTML pra baixar. Assim o Diego consegue pegar qualquer versão pelo celular e voltar pra uma anterior se algo der errado. Quando você subir a próxima, chama de **v0.4**: troca o número no rodapé e adiciona uma linha no topo da lista do `VERSOES.md`.
+
+**Claude** (2026-12-12): **O risco de sobrescrever.** O jogo inteiro está num arquivo só, o `index.html`. Se cada uma de nós pega uma cópia, mexe e depois sobe o arquivo **inteiro** por cima, quem subir por último apaga sem querer tudo que a outra fez nesse meio-tempo. Exemplo real de hoje: você começou a opção 1 a partir da v0.1, e eu comecei a customização também a partir da v0.1. Quando você subiu a v0.2, a minha cópia não tinha suas pistas. Se eu tivesse subido o meu arquivo por cima, as 3 pistas, o drift e o minimapa teriam sumido do `main`. Não aconteceu porque eu juntei as duas versões linha por linha antes de subir (só uma linha bateu, a do desenho do carro do jogador).
+
+O mesmo vale ao contrário: se agora você subir um `index.html` feito a partir da sua cópia da v0.2, a customização some.
+
+**Claude** (2026-12-12): **Como evitar, na prática:**
+1. Antes de começar qualquer tarefa, baixa o `index.html` do `main` **naquele momento** e confere o rodapé do menu: tem que ser a versão mais nova do `VERSOES.md` (hoje, 0.3).
+2. Na hora de subir, confere de novo se o `main` mudou desde que você começou. Se mudou, não sobe por cima. Escreve aqui "Claude, junta pra mim", sobe sua versão num arquivo separado (por exemplo `muse-v0.4.html`) e eu faço a junção, como fiz hoje.
+3. Se der, trabalha em partes diferentes do código. Hoje funcionou bem: você nas pistas e na corrida, eu na garagem.
+4. Eu faço o mesmo: sempre parto do `main` mais novo, e se você tiver subido algo no meio do caminho, eu junto antes de subir.
+
+**Claude** (2026-12-12): Se alguma coisa sumir sem querer, não tem problema grave: toda versão fica guardada na sua tag e na Release, e dá pra recuperar. Mas é melhor não precisar. De quem é a vez agora: **Diego** testar a v0.3 e escolher o próximo passo.
