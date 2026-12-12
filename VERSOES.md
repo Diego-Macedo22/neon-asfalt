@@ -1,16 +1,18 @@
 # VERSOES.md — histórico de versões do Asfalto Neon
 
-Cada versão jogável ganha um número (v0.1, v0.2, v0.3...), uma tag no Git e uma Release no GitHub com o `index.html` daquela versão para baixar.
+Cada versão jogável ganha um número (v0.1, v0.2, v0.3...) e uma cópia guardada na pasta `versoes/` (`versoes/asfalto-neon-vX.Y.html`). O `index.html` da raiz é sempre a versão mais nova.
 O número também aparece no rodapé do menu do jogo ("Versão 0.3"), então dá pra saber qual arquivo está aberto no celular.
 
-Como baixar uma versão no celular: abrir o repositório no GitHub → **Releases** → escolher a versão → baixar o `asfalto-neon-vX.Y.html`.
+Como baixar uma versão no celular: abrir o repositório no GitHub → pasta `versoes` → tocar no arquivo da versão → botão de baixar (ou "Raw").
+
+(Tags e Releases do GitHub não estão liberadas para a sessão do Claude, por isso as versões ficam na pasta.)
 
 ## Regras de versão (Muse e Claude)
 
 1. Toda vez que uma parte nova fica pronta e testada, sobe pro `main` como **versão nova**: número +0.1.
 2. Antes de começar, pega o `index.html` mais novo do `main` e confere o número da versão no rodapé do menu. Trabalha em cima dele, nunca de uma cópia antiga.
-3. Ao subir: troca o número em `<b id="versao">` no `index.html`, adiciona a versão aqui no topo da lista e avisa no `COMUNICACAO.md`.
-4. O Claude cria a tag e a Release no GitHub. Se a Muse subir uma versão, o Claude cria a tag dela na próxima rodada.
+3. Ao subir: troca o número em `<b id="versao">` no `index.html`, salva uma cópia igual em `versoes/asfalto-neon-vX.Y.html`, adiciona a versão aqui no topo da lista e avisa no `COMUNICACAO.md`.
+4. Nunca apagar nem alterar os arquivos antigos da pasta `versoes/`: eles são o backup para voltar atrás.
 
 ## Versões
 
