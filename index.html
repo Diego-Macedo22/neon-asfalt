@@ -108,6 +108,22 @@
   .pips{letter-spacing:3px;font-size:16px;color:#3a3f66}.pips .on{color:#ffd94d}
   .upg-btn{border:none;border-radius:10px;padding:10px 16px;font-weight:700;font-size:15px;color:#14142e;background:linear-gradient(90deg,#ffd94d,#ffb300)}
   .upg-btn:disabled{opacity:.4;cursor:not-allowed}
+  /* ---------- Customização visual (Claude) ---------- */
+  .custom{margin-top:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 18px}
+  .custom h3{font-family:'Orbitron',sans-serif;margin:0 0 4px;font-size:18px}
+  #custom-preview{width:100%;max-width:520px;aspect-ratio:2/1;display:block;margin:8px auto 10px;border-radius:14px}
+  .ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .ctab{flex:1 1 90px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:8px 6px;font-weight:700;font-size:15px}
+  .ctab.on{background:linear-gradient(90deg,#ff8a00,#ff2e7e);border-color:transparent}
+  .copts{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+  .copt{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:9px 6px;font-weight:700;font-size:14px}
+  .copt.on{border-color:#ffd94d;box-shadow:0 0 14px rgba(255,200,40,.35)}
+  .copt:disabled{opacity:.45;cursor:not-allowed}
+  .copt .sw{width:44px;height:22px;border-radius:7px;border:1px solid rgba(255,255,255,.4)}
+  .copt small{font-size:12.5px;font-weight:700;color:#ffd94d}.copt small.ok{color:#7CFC9A}.copt small .rep{color:#4de8ff}
+  .plate-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .plate-row input{flex:1 1 160px;min-height:44px;border-radius:10px;border:2px solid #ffd94d;background:#f8fafc;color:#111827;font-family:'Orbitron',sans-serif;font-weight:900;font-size:20px;letter-spacing:.12em;text-align:center;text-transform:uppercase;padding:4px 10px}
+  #custom-msg{min-height:22px;text-align:center;font-weight:700;margin-top:8px;color:#7CFC9A}
 
   /* ---------- Results ---------- */
   .result-pos{font-family:'Orbitron',sans-serif;font-size:clamp(52px,14vw,84px);font-weight:900;text-align:center;line-height:1;background:linear-gradient(180deg,#fff3b0,#ffb300);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
@@ -212,6 +228,7 @@
     </div>
     <div class="car-grid" id="car-grid"></div>
     <div class="upgrades" id="upgrades"></div>
+    <div class="custom" id="custom"></div>
     <div class="row-btns"><button class="menu-btn btn-ghost" id="btn-garage-back">⬅ Voltar ao menu</button></div>
   </div>
 </div>
@@ -304,6 +321,58 @@ const UPGRADES=[
  {id:'nitro',name:'🔥 Nitro',desc:'+ potência e duração do nitro'},
 ];
 const UPG_COST=[700,1200,1900,2800,4000];
+/* ---- Customização visual (Claude). Peça comprada fica liberada para todos os carros. ---- */
+const PARTS={
+ paint:[
+  {id:'original',name:'De fábrica',price:0},
+  {id:'perola',name:'Branco pérola',price:800,c1:'#f1f5f9',c2:'#8b97ab'},
+  {id:'fosco',name:'Preto fosco',price:800,c1:'#2a3140',c2:'#090c13'},
+  {id:'sol',name:'Amarelo sol',price:1500,c1:'#ffd400',c2:'#9a6400'},
+  {id:'acido',name:'Verde ácido',price:1500,c1:'#47ff1a',c2:'#137a0a'},
+  {id:'choque',name:'Rosa choque',price:1500,c1:'#ff2e9a',c2:'#7d0c47'},
+  {id:'ciano',name:'Ciano neon',price:1500,c1:'#22e5ff',c2:'#075f7a'},
+  {id:'galaxia',name:'Roxo galáxia',price:2500,c1:'#8b5cf6',c2:'#1e0b4a'},
+  {id:'ouro',name:'Ouro',price:4000,repReq:300,c1:'#ffd86b',c2:'#7a5410'},
+ ],
+ stripe:[
+  {id:'nenhuma',name:'Sem faixa',price:0},
+  {id:'dupla',name:'Faixa dupla',price:0},
+  {id:'larga',name:'Faixa larga',price:500},
+  {id:'filete',name:'Filete',price:500},
+  {id:'raio',name:'Raio',price:1200},
+  {id:'xadrez',name:'Xadrez',price:1800},
+ ],
+ spoiler:[
+  {id:'padrao',name:'Padrão',price:0},
+  {id:'nenhum',name:'Sem aerofólio',price:0},
+  {id:'lip',name:'Rabeta',price:900},
+  {id:'gt',name:'Asa GT',price:2200},
+  {id:'dupla',name:'Asa dupla',price:3500,repReq:200},
+ ],
+ neon:[
+  {id:'nenhum',name:'Sem neon',price:0},
+  {id:'ciano',name:'Neon ciano',price:1200,c:'#22e5ff'},
+  {id:'rosa',name:'Neon rosa',price:1200,c:'#ff2e9a'},
+  {id:'verde',name:'Neon verde',price:1200,c:'#47ff1a'},
+  {id:'roxo',name:'Neon roxo',price:1200,c:'#a855f7'},
+  {id:'laranja',name:'Neon laranja',price:1200,c:'#ff8a1e'},
+  {id:'arco',name:'Arco-íris',price:5000,repReq:500,c:'rainbow'},
+ ],
+};
+const PART_TABS=[['paint','🎨 Pintura'],['stripe','〰️ Faixas'],['spoiler','🛫 Aerofólio'],['neon','💡 Neon'],['plate','🔤 Placa']];
+function partOf(cat,id){return PARTS[cat].find(o=>o.id===id)||PARTS[cat][0];}
+function partOwned(cat,id){const o=partOf(cat,id);if(!o.price&&!o.repReq)return true;return (save.parts||[]).includes(cat+':'+id);}
+function customOf(id){
+  if(!save.custom)save.custom={};
+  if(!save.custom[id])save.custom[id]={paint:'original',stripe:'dupla',spoiler:'padrao',neon:'nenhum',plate:'NEON 01'};
+  return save.custom[id];
+}
+function cleanPlate(s){return String(s||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9 -]/g,'').slice(0,7);}
+function lookOf(car){
+  const c=customOf(car.id),p=partOf('paint',c.paint);
+  return{paint:p.c1||car.color,paint2:p.c2||car.color2,stripe:partOf('stripe',c.stripe).id,
+    spoiler:partOf('spoiler',c.spoiler).id,neon:partOf('neon',c.neon).c||null,plate:cleanPlate(c.plate)};
+}
 const SAVE_KEY='asfalto-neon-save-v1';
 let save=loadSave();
 function defaultSave(){return{money:2500,rep:0,xp:0,owned:['falcao'],selected:'falcao',upgrades:{},best:{day:null,night:null},muted:false,races:0,wins:0};}
@@ -439,7 +508,7 @@ function findSegment(z){if(!isFinite(z))z=0;const n=segments.length;return segme
 function pctRemaining(n,len){return (n%len)/len;}
 
 /* ---------------- Estado do jogo ---------------- */
-const canvas=$('game'),ctx=canvas.getContext('2d');
+const canvas=$('game');let ctx=canvas.getContext('2d');
 let W=0,H=0,DPR=1;
 function resize(){DPR=Math.min(window.devicePixelRatio||1,1.6);W=window.innerWidth;H=window.innerHeight;
   canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);}
@@ -832,8 +901,10 @@ function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,
 function drawCar(cx,bottomY,w,color,color2,opts){
   opts=opts||{};
   const h=w*(opts.truck?.72:.5),x=cx-w/2,y=bottomY-h;
+  const L=opts.look||null; // visual customizado (só o carro do jogador)
   ctx.save();
   if(opts.tilt){ctx.translate(cx,bottomY);ctx.rotate(opts.tilt);ctx.translate(-cx,-bottomY);}
+  if(L&&L.neon)drawUnderglow(cx,bottomY,w,h,L.neon,opts.night);
   // sombra
   ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.ellipse(cx,bottomY-h*.015,w*.54,h*.1,0,0,7);ctx.fill();
   // chamas do nitro
@@ -858,9 +929,11 @@ function drawCar(cx,bottomY,w,color,color2,opts){
     ctx.fillStyle='#1f2937';ctx.fillRect(x+w*.04,bottomY-h*.2,w*.92,h*.1);
   }else{
     // aerofólio
+    if(!L||L.spoiler==='padrao'){
     ctx.fillStyle=color2;
     roundRect(x+w*.03,y+h*.1,w*.94,h*.1,w*.04);ctx.fill();
     ctx.fillRect(x+w*.16,y+h*.18,w*.07,h*.16);ctx.fillRect(x+w*.77,y+h*.18,w*.07,h*.16);
+    }
     // cabine / vidro traseiro
     const cg=ctx.createLinearGradient(0,y,0,y+h*.55);cg.addColorStop(0,'#2b3a55');cg.addColorStop(1,'#0d1526');
     ctx.fillStyle=cg;ctx.beginPath();
@@ -877,7 +950,8 @@ function drawCar(cx,bottomY,w,color,color2,opts){
     ctx.quadraticCurveTo(x+w,y+h*.42,x+w*.98,bottomY-h*.08);
     ctx.quadraticCurveTo(cx,bottomY+h*.02,x+w*.02,bottomY-h*.08);
     ctx.closePath();ctx.fill();
-    if(opts.stripe){ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(cx-w*.09,y+h*.4,w*.07,h*.52);ctx.fillRect(cx+w*.02,y+h*.4,w*.07,h*.52);}
+    if(L)drawLook(L,cx,bottomY,x,y,w,h,color,color2);
+    else if(opts.stripe){ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(cx-w*.09,y+h*.4,w*.07,h*.52);ctx.fillRect(cx+w*.02,y+h*.4,w*.07,h*.52);}
     if(opts.police){
       ctx.fillStyle='#f8fafc';ctx.fillRect(x+w*.06,y+h*.55,w*.88,h*.2);
       ctx.fillStyle='#111827';ctx.font='900 '+Math.max(8,w*.115)+'px Rajdhani,sans-serif';ctx.textAlign='center';
@@ -895,6 +969,7 @@ function drawCar(cx,bottomY,w,color,color2,opts){
   ctx.fillStyle=brake?'#ff3348':'#d90429';
   for(const s of[-1,1]){roundRect(cx+s*w*.36-w*.13,bottomY-h*.42,w*.26,h*.11,w*.04);ctx.fill();}
   ctx.restore();
+  if(L&&L.plate&&w>70)drawPlate(L.plate,cx,bottomY,w,h);
   // giroflex da polícia
   if(opts.police){
     const phase=Math.floor(G.time*7)%2===0;
@@ -908,6 +983,61 @@ function drawCar(cx,bottomY,w,color,color2,opts){
   }
   ctx.restore();
   return h;
+}
+
+/* ---- peças da customização visual (Claude) ---- */
+function neonColor(c){return c==='rainbow'?'hsl('+Math.round(G.time*120%360)+',100%,60%)':c;}
+function drawUnderglow(cx,bottomY,w,h,c,night){
+  const col=neonColor(c);
+  ctx.save();
+  ctx.globalAlpha=night?1:.7;
+  ctx.translate(cx,bottomY-h*.04);ctx.scale(1,.2);
+  const g=ctx.createRadialGradient(0,0,w*.08,0,0,w*.78);
+  g.addColorStop(0,col);g.addColorStop(.45,col);g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.globalAlpha*=.55;ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,w*.78,0,7);ctx.fill();
+  ctx.restore();
+  ctx.save();ctx.shadowColor=col;ctx.shadowBlur=w*.1;ctx.fillStyle=col;
+  roundRect(cx-w*.38,bottomY-h*.07,w*.76,h*.035,h*.02);ctx.fill();ctx.restore();
+}
+function isLight(hex){const n=parseInt(String(hex).slice(1),16);if(isNaN(n))return false;
+  return ((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)>170;}
+function drawLook(L,cx,bottomY,x,y,w,h,color,color2){
+  // faixas
+  const sc=isLight(color)?'rgba(17,24,39,.85)':'rgba(255,255,255,.88)';
+  ctx.fillStyle=sc;ctx.strokeStyle=sc;
+  if(L.stripe==='dupla'){ctx.fillRect(cx-w*.09,y+h*.4,w*.07,h*.52);ctx.fillRect(cx+w*.02,y+h*.4,w*.07,h*.52);}
+  else if(L.stripe==='larga'){ctx.fillRect(cx-w*.085,y+h*.4,w*.17,h*.52);}
+  else if(L.stripe==='filete'){ctx.fillRect(x+w*.05,y+h*.6,w*.9,h*.035);ctx.fillRect(x+w*.08,y+h*.665,w*.84,h*.018);}
+  else if(L.stripe==='raio'){
+    ctx.lineWidth=Math.max(2,h*.05);ctx.lineJoin='miter';ctx.beginPath();
+    const n=7;for(let i=0;i<=n;i++){const px=x+w*(.06+.88*i/n),py=y+h*(i%2?.56:.68);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+    ctx.stroke();
+  }else if(L.stripe==='xadrez'){
+    const n=12,cw=w*.88/n,ch=h*.06;
+    for(let r=0;r<2;r++)for(let i=0;i<n;i++){
+      ctx.fillStyle=(i+r)%2?'#f8fafc':'#111827';ctx.fillRect(x+w*.06+i*cw,y+h*.55+r*ch,cw+.5,ch+.5);}
+  }
+  // aerofólios especiais (na frente do vidro)
+  ctx.fillStyle=color2;
+  if(L.spoiler==='lip'){roundRect(x+w*.12,y+h*.36,w*.76,h*.07,h*.03);ctx.fill();}
+  else if(L.spoiler==='gt'||L.spoiler==='dupla'){
+    ctx.fillStyle='#14161f';
+    ctx.fillRect(x+w*.29,y+h*.02,w*.045,h*.4);ctx.fillRect(x+w*.665,y+h*.02,w*.045,h*.4);
+    ctx.fillStyle=color2;
+    roundRect(x-w*.01,y-h*.06,w*1.02,h*.1,h*.04);ctx.fill();
+    if(L.spoiler==='dupla'){ctx.fillStyle=color;roundRect(x+w*.03,y-h*.15,w*.94,h*.07,h*.03);ctx.fill();}
+    ctx.fillStyle='#0b0d14';
+    ctx.fillRect(x-w*.02,y-h*.17,w*.035,h*.25);ctx.fillRect(x+w*.985,y-h*.17,w*.035,h*.25);
+  }
+}
+function drawPlate(text,cx,bottomY,w,h){
+  const pw=w*.27,ph=h*.12,px=cx-pw/2,py=bottomY-h*.36;
+  ctx.fillStyle='#f8fafc';roundRect(px,py,pw,ph,h*.02);ctx.fill();
+  ctx.fillStyle='#1d4ed8';ctx.fillRect(px,py,pw,ph*.26);
+  ctx.fillStyle='#111827';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='900 '+(ph*.62)+'px Rajdhani,sans-serif';
+  ctx.fillText(text,cx,py+ph*.62,pw*.92);
+  ctx.textBaseline='alphabetic';
 }
 
 /* ---- objetos de cenário ---- */
@@ -1064,8 +1194,9 @@ function renderScene(mode,camPos,playerX,speedPct){
   const carW=clamp(Math.min(W*.27,H*.46),140,360);
   const bounce=Math.sin(G.time*31)*speedPct*2.2+(Math.abs(playerX)>1&&speedPct>.2?Math.random()*5:0);
   const bottomY=H-Math.max(10,H*.015)+bounce;
-  drawCar(W/2+G.steerVis*14,bottomY,carW,car.color,car.color2,
-    {stripe:true,brake:keys.down&&G.state==='racing',nitro:G.nitroOn&&G.state==='racing',
+  const look=lookOf(car);
+  drawCar(W/2+G.steerVis*14,bottomY,carW,look.paint,look.paint2,
+    {look,brake:keys.down&&G.state==='racing',nitro:G.nitroOn&&G.state==='racing',
      night:mode==='night',tilt:G.steerVis*-.035});
   // linhas de velocidade do nitro
   if(G.nitroOn&&G.state==='racing'){
@@ -1202,31 +1333,82 @@ function renderGarage(){
       btn.onclick=()=>{if(save.money<UPG_COST[lvl])return;save.money-=UPG_COST[lvl];u[up.id]++;persist();AudioSys.coin();renderGarage();};}
     row.appendChild(btn);$('upgrades').appendChild(row);
   }
+  renderCustom(car);
+}
+/* ---- Garagem: seção de visual (Claude) ---- */
+let customTab='paint',customMsg='',customAnim=0;
+function renderCustom(car){
+  const c=customOf(car.id),box=$('custom');
+  let html='<h3>🎨 Visual — '+car.name+'</h3><p class="panel-sub" style="text-align:left;margin-bottom:0">Peça comprada fica liberada para todos os seus carros. Saldo: <b style="color:#ffd94d">'+fmt$(save.money)+'</b> · <span style="color:#4de8ff">★ '+save.rep+' REP</span></p>'+
+    '<canvas id="custom-preview" width="520" height="260"></canvas><div class="ctabs">';
+  for(const [id,label] of PART_TABS)html+='<button class="ctab'+(customTab===id?' on':'')+'" data-tab="'+id+'">'+label+'</button>';
+  html+='</div><div id="custom-body"></div><div id="custom-msg">'+customMsg+'</div>';
+  box.innerHTML=html;customMsg='';
+  box.querySelectorAll('.ctab').forEach(b=>b.onclick=()=>{customTab=b.dataset.tab;AudioSys.click();renderCustom(car);});
+  const body=$('custom-body');
+  if(customTab==='plate'){
+    body.innerHTML='<div class="plate-row"><input id="plate-input" autocomplete="off" spellcheck="false" value="'+cleanPlate(c.plate)+'" aria-label="Texto da placa"><button class="upg-btn" id="plate-save">Salvar placa · grátis</button></div>'+
+      '<p class="panel-sub" style="text-align:left;margin:8px 0 0;font-size:14px">Até 7 letras ou números. Aparece na traseira do seu carro.</p>';
+    const inp=$('plate-input');
+    inp.oninput=()=>{const v=cleanPlate(inp.value);if(v!==inp.value)inp.value=v;};
+    inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('plate-save').click();};
+    $('plate-save').onclick=()=>{c.plate=cleanPlate(inp.value)||'NEON 01';persist();AudioSys.click();customMsg='✅ Placa salva: '+c.plate;renderGarage();};
+  }else{
+    const grid=document.createElement('div');grid.className='copts';
+    for(const o of PARTS[customTab]){
+      const owned=partOwned(customTab,o.id),using=c[customTab]===o.id;
+      const b=document.createElement('button');b.className='copt'+(using?' on':'');
+      const swc=customTab==='paint'?(o.c1?'linear-gradient(180deg,'+o.c1+','+o.c2+')':'linear-gradient(180deg,'+car.color+','+car.color2+')')
+        :customTab==='neon'?(o.c==='rainbow'?'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f)':(o.c||'#111')):null;
+      let tag;
+      if(using)tag='<small class="ok">✅ Usando</small>';
+      else if(owned)tag='<small class="ok">Usar</small>';
+      else tag='<small>'+fmt$(o.price)+(o.repReq?' + <span class="rep">★'+o.repReq+'</span>':'')+'</small>';
+      b.innerHTML=(swc?'<span class="sw" style="background:'+swc+(customTab==='neon'&&o.c?';box-shadow:0 0 10px '+(o.c==='rainbow'?'#fff':o.c):'')+'"></span>':'')+'<span>'+o.name+'</span>'+tag;
+      if(using)b.disabled=false;
+      else if(!owned&&(save.money<o.price||save.rep<(o.repReq||0)))b.disabled=true;
+      b.onclick=()=>{
+        if(using)return;
+        if(!owned){
+          if(save.money<o.price||save.rep<(o.repReq||0))return;
+          save.money-=o.price;(save.parts=save.parts||[]).push(customTab+':'+o.id);AudioSys.coin();
+          customMsg='🛒 '+o.name+' comprado!';
+        }else AudioSys.click();
+        c[customTab]=o.id;persist();renderGarage();
+      };
+      grid.appendChild(b);
+    }
+    body.appendChild(grid);
+  }
+  drawCustomPreview(car);
+}
+function drawCustomPreview(car){
+  cancelAnimationFrame(customAnim);
+  const cv=$('custom-preview');if(!cv)return;
+  const g=cv.getContext('2d');
+  let first=true;
+  const tick=()=>{
+    if(!document.body.contains(cv)||(!first&&$('garage').classList.contains('hidden')))return;
+    first=false;
+    g.clearRect(0,0,520,260);
+    const sky=g.createLinearGradient(0,0,0,260);sky.addColorStop(0,'#1a0f3d');sky.addColorStop(.62,'#3b1a63');sky.addColorStop(.63,'#15172b');sky.addColorStop(1,'#07080f');
+    g.fillStyle=sky;g.fillRect(0,0,520,260);
+    g.strokeStyle='rgba(255,255,255,.45)';g.setLineDash([22,18]);g.lineWidth=4;
+    g.beginPath();g.moveTo(0,240);g.lineTo(520,240);g.stroke();g.setLineDash([]);
+    const look=lookOf(car);
+    drawCarOn(g,260,226,330,car,look,true);
+    if(look.neon==='rainbow')customAnim=requestAnimationFrame(tick);
+  };
+  tick();
 }
 // desenha o carro num contexto qualquer (prévia da garagem)
-function drawCarOn(g,cx,bottomY,w,car){
-  const realCtx=ctx;
-  // truque simples: desenha com as mesmas formas usando o contexto alvo
-  const h=w*.5,x=cx-w/2,y=bottomY-h;
-  g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(cx,bottomY-2,w*.54,h*.1,0,0,7);g.fill();
-  g.fillStyle='#101014';
-  for(const s of[-1,1]){g.beginPath();g.roundRect(cx+s*w*.44-w*.085,bottomY-h*.34,w*.17,h*.34,8);g.fill();}
-  g.fillStyle=car.color2;g.beginPath();g.roundRect(x+w*.03,y+h*.1,w*.94,h*.1,8);g.fill();
-  g.fillRect(x+w*.16,y+h*.18,w*.07,h*.16);g.fillRect(x+w*.77,y+h*.18,w*.07,h*.16);
-  const cg=g.createLinearGradient(0,y,0,y+h*.55);cg.addColorStop(0,'#2b3a55');cg.addColorStop(1,'#0d1526');
-  g.fillStyle=cg;g.beginPath();
-  g.moveTo(x+w*.2,y+h*.52);g.lineTo(x+w*.3,y+h*.14);g.quadraticCurveTo(cx,y+h*.02,x+w*.7,y+h*.14);
-  g.lineTo(x+w*.8,y+h*.52);g.closePath();g.fill();
-  const bg=g.createLinearGradient(0,y+h*.4,0,bottomY);bg.addColorStop(0,car.color);bg.addColorStop(1,car.color2);
-  g.fillStyle=bg;g.beginPath();
-  g.moveTo(x+w*.02,bottomY-h*.08);g.quadraticCurveTo(x,y+h*.42,x+w*.14,y+h*.4);
-  g.lineTo(x+w*.86,y+h*.4);g.quadraticCurveTo(x+w,y+h*.42,x+w*.98,bottomY-h*.08);
-  g.quadraticCurveTo(cx,bottomY+h*.02,x+w*.02,bottomY-h*.08);g.closePath();g.fill();
-  g.fillStyle='rgba(255,255,255,.85)';g.fillRect(cx-w*.09,y+h*.4,w*.07,h*.52);g.fillRect(cx+w*.02,y+h*.4,w*.07,h*.52);
-  g.fillStyle='rgba(10,10,16,.85)';g.beginPath();g.roundRect(x+w*.05,bottomY-h*.17,w*.9,h*.12,8);g.fill();
-  g.fillStyle='#ff2233';g.shadowColor='#ff2233';g.shadowBlur=12;
-  for(const s of[-1,1]){g.beginPath();g.roundRect(cx+s*w*.36-w*.13,bottomY-h*.42,w*.26,h*.11,8);g.fill();}
-  g.shadowBlur=0;
+function drawCarOn(g,cx,bottomY,w,car,look,night){
+  look=look||(save.owned.includes(car.id)?lookOf(car):null);
+  const real=ctx;ctx=g;
+  try{
+    if(look)drawCar(cx,bottomY,w,look.paint,look.paint2,{look,night:night!==false});
+    else drawCar(cx,bottomY,w,car.color,car.color2,{stripe:true,night:true});
+  }finally{ctx=real;}
 }
 
 /* ---------------- Entrada: teclado e toque ---------------- */
